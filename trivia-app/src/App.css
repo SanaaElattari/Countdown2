@@ -1,0 +1,36 @@
+.App {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.panel {
+  margin-bottom: 20px;
+}
+
+.question-card {
+  margin-bottom: 20px;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.answer-btn {
+  width: 100%;
+}
+
+.error {
+  color: red;
+}
+
+.correct {
+  background-color: lightgreen;
+}
+  
+.wrong {
+  background-color: lightcoral;
+}
+
