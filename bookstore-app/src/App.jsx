@@ -1,7 +1,10 @@
 import './App.css'
+import { useState } from "react";
+import { Genre } from "./components/genre";
+import { Basket } from "./components/basket";
 
 function App() {
-
+  const [basket, setBasket] = useState([]);
 const bookData = {
   "fiction": [
     {"title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "price": 10.00},
@@ -19,10 +22,17 @@ const bookData = {
     {"title": "Where the Wild Things Are", "author": "Maurice Sendak", "price": 8.00}
   ]
 };
+const addToBasket = (book) => {
+  setBasket([...basket, book]);
+};
+const removeFromBasket = (indexToRemove) => {
+  setBasket(basket.filter((_, index) => index !== indexToRemove));
+};
 
 return (
   <>
-    <Genre data={bookData} />
+    <Genre data={bookData} addToBasket={addToBasket} />
+    <Basket basket={basket} removeFromBasket={removeFromBasket} />
   </>
 );
 
